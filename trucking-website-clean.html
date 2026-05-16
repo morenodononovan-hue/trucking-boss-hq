@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[COMPANY NAME] — Reliable Freight Solutions</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap');
+
+:root {
+  --black: #080a0e;
+  --dark: #0e1116;
+  --dark2: #141820;
+  --steel: #1c2230;
+  --border: #222a38;
+  --gold: #e8a020;
+  --gold2: #c97010;
+  --white: #f0f4ff;
+  --gray: #8090a8;
+  --lightgray: #b0bece;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 70px;
+  background: rgba(8,10,14,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.logo-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.logo-text span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gray);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--gold);
+  color: #000 !important;
+  padding: 9px 20px;
+  border-radius: 5px;
+  font-weight: 700 !important;
+}
+
+.nav-cta:hover { opacity: 0.85; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 48px 80px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 60% 50%, rgba(232,160,32,0.07) 0%, transparent 60%),
+    linear-gradient(180deg, #080a0e 0%, #0e1116 100%);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(232,160,32,0.1);
+  border: 1px solid rgba(232,160,32,0.25);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(52px, 7vw, 88px);
+  line-height: 0.95;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero h1 .line2 {
+  display: block;
+  -webkit-text-stroke: 2px var(--gold);
+  color: transparent;
+}
+
+.hero h1 .line3 { display: block; }
+
+.hero p {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--lightgray);
+  max-width: 520px;
+  margin-bottom: 40px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 30px;
+  border-radius: 6px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+}
+
+.btn-gold:hover { opacity: 0.88; transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--white);
+}
+
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.hero-stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 38px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 12px;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 4px;
+}
+
+.hero-truck {
+  position: absolute;
+  right: 0; bottom: 0;
+  font-size: 280px;
+  opacity: 0.035;
+  line-height: 1;
+  transform: scaleX(-1);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* TICKER */
+.ticker {
+  background: var(--gold);
+  padding: 12px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-inner {
+  display: inline-flex;
+  gap: 60px;
+  animation: ticker 25s linear infinite;
+}
+
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+.ticker-item {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #000;
+  flex-shrink: 0;
+}
+
+/* SECTIONS */
+section { padding: 100px 48px; }
+
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(36px, 5vw, 58px);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+.section-sub {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--lightgray);
+  line-height: 1.7;
+  max-width: 540px;
+}
+
+/* SERVICES */
+#services { background: var(--dark); }
+
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.service-card {
+  background: var(--dark2);
+  padding: 36px 30px;
+  transition: background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+
+.service-card:hover { background: #191f2a; }
+.service-card:hover::after { transform: scaleX(1); }
+
+.service-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+
+.service-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.service-card p { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+/* WHY US */
+#why {
+  background: var(--black);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.why-cards { display: flex; flex-direction: column; gap: 16px; }
+
+.why-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: border-color 0.3s, transform 0.2s;
+}
+
+.why-card:hover { border-color: rgba(232,160,32,0.3); transform: translateX(6px); }
+
+.why-card-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  color: var(--gold);
+  min-width: 36px;
+  line-height: 1;
+}
+
+.why-card h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.why-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+/* HOW IT WORKS */
+#how { background: var(--dark); }
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 60px;
+  position: relative;
+}
+
+.how-grid::before {
+  content: '';
+  position: absolute;
+  top: 42px;
+  left: calc(12.5% + 20px);
+  right: calc(12.5% + 20px);
+  height: 1px;
+  border-top: 1px dashed rgba(232,160,32,0.3);
+}
+
+.how-step { padding: 0 24px; text-align: center; position: relative; }
+
+.step-circle {
+  width: 84px; height: 84px;
+  border-radius: 50%;
+  background: var(--dark2);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  margin: 0 auto 24px;
+  position: relative;
+  z-index: 2;
+  transition: border-color 0.3s;
+}
+
+.how-step:hover .step-circle { border-color: var(--gold); }
+
+.step-num-badge {
+  position: absolute;
+  top: -4px; right: -4px;
+  width: 22px; height: 22px;
+  background: var(--gold);
+  border-radius: 50%;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.how-step h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.how-step p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+/* CONTACT */
+#contact {
+  background: var(--black);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contact-info { display: flex; flex-direction: column; gap: 20px; }
+
+.contact-block {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transition: border-color 0.2s;
+}
+
+.contact-block:hover { border-color: rgba(232,160,32,0.3); }
+
+.contact-icon {
+  width: 48px; height: 48px;
+  background: rgba(232,160,32,0.1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.contact-block-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.contact-block-val { font-size: 16px; font-weight: 500; color: var(--white); }
+
+.contact-form {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 32px;
+}
+
+.contact-form h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+
+.form-field label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  background: #0c0f14;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: rgba(232,160,32,0.4);
+  box-shadow: 0 0 0 3px rgba(232,160,32,0.06);
+}
+
+.form-field textarea { resize: vertical; min-height: 90px; }
+select option { background: #141820; }
+
+.form-submit {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  margin-top: 8px;
+}
+
+.form-submit:hover { opacity: 0.88; transform: translateY(-2px); }
+
+/* CTA BANNER */
+.cta-banner {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  padding: 60px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-banner h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(32px, 5vw, 54px);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #000;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-banner p { font-size: 16px; color: rgba(0,0,0,0.6); margin-bottom: 30px; position: relative; z-index: 2; }
+
+.btn-dark { background: #000; color: var(--gold); position: relative; z-index: 2; }
+.btn-dark:hover { background: #111; transform: translateY(-2px); }
+
+/* FOOTER */
+footer {
+  background: #060709;
+  border-top: 1px solid var(--border);
+  padding: 48px 48px 28px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-brand p { font-size: 13px; color: var(--gray); max-width: 280px; line-height: 1.7; margin-top: 14px; }
+
+.footer-col h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.footer-col a { font-size: 13px; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+.footer-col a:hover { color: var(--white); }
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--gray);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.success-msg {
+  display: none;
+  background: rgba(34,200,100,0.1);
+  border: 1px solid rgba(34,200,100,0.3);
+  border-radius: 8px;
+  padding: 14px 18px;
+  text-align: center;
+  color: #22c864;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero { padding: 100px 20px 60px; }
+  section { padding: 70px 20px; }
+  .services-grid { grid-template-columns: 1fr; }
+  #why { grid-template-columns: 1fr; gap: 40px; }
+  .how-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+  .how-grid::before { display: none; }
+  #contact { grid-template-columns: 1fr; gap: 40px; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { flex-direction: column; }
+  .cta-banner { padding: 50px 20px; }
+  .hero-truck { font-size: 150px; }
+}
+
+@media (max-width: 560px) {
+  .how-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">🚛</div>
+    <div class="logo-text">[COMPANY <span>NAME]</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Licensed &amp; Insured Carrier</div>
+    <h1>
+      Moving America's<br>
+      <span class="line2">Freight</span>
+      <span class="line3">Forward</span>
+    </h1>
+    <p>[YOUR TAGLINE — a short sentence about what your company does and where you operate]</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-gold">📋 Request a Load Quote</a>
+      <a href="#services" class="btn btn-outline">Our Services →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">[##]</div>
+        <div class="hero-stat-label">States Covered</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">24/7</div>
+        <div class="hero-stat-label">Dispatch Available</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">[##]</div>
+        <div class="hero-stat-label">Trucks in Fleet</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">DOT</div>
+        <div class="hero-stat-label">Fully Compliant</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-truck">🚛</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Dry Van</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Refrigerated Freight</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Flatbed Hauling</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Nationwide Delivery</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Same-Day Dispatch</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Licensed &amp; Bonded</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Dry Van</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Refrigerated Freight</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Flatbed Hauling</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Nationwide Delivery</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Same-Day Dispatch</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Licensed &amp; Bonded</span><span class="ticker-item">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What We Haul</div>
+      <div class="section-title">Our Services</div>
+    </div>
+    <p class="section-sub">[Brief description of your services — you can update this when ready]</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">📦</span>
+      <h3>Dry Van</h3>
+      <p>Standard enclosed trailers for general freight, palletized goods, and manufactured products requiring protection from the elements.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🧊</span>
+      <h3>Refrigerated</h3>
+      <p>Temperature-controlled reefer units for food, pharmaceuticals, and any freight requiring a specific climate during transit.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏗️</span>
+      <h3>Flatbed</h3>
+      <p>Open deck trailers for oversized loads, construction equipment, steel, lumber, and machinery. Tarping and strapping available.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⚡</span>
+      <h3>Expedited</h3>
+      <p>Time-critical shipments that can't wait. We prioritize expedited loads and guarantee faster transit when you need it most.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🗺️</span>
+      <h3>Regional Lanes</h3>
+      <p>[Add your regular lanes here — e.g. Texas, California, Southeast — when you're ready]</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤝</span>
+      <h3>Broker Partners</h3>
+      <p>We work with all major freight brokers. Send us your load and we'll confirm within 30 minutes. Rate confirmations accepted same day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div>
+    <div class="why-cards">
+      <div class="why-card">
+        <div class="why-card-num">01</div>
+        <div>
+          <h4>DOT &amp; FMCSA Compliant</h4>
+          <p>Fully licensed carrier with active MC number, DOT number, and up-to-date insurance. We pass every broker carrier packet check first time.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-card-num">02</div>
+        <div>
+          <h4>Real-Time Tracking</h4>
+          <p>Every driver uses ELD devices. Brokers and shippers can request location updates at any time — full visibility on your freight.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-card-num">03</div>
+        <div>
+          <h4>30-Minute Response</h4>
+          <p>We respond to load tenders and rate confirmations within 30 minutes. Dispatch is available 24/7 for urgent loads.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-card-num">04</div>
+        <div>
+          <h4>Clean Safety Record</h4>
+          <p>Our drivers maintain clean CSA scores and meet all DOT requirements. Safety is how we operate every single day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="section-label">Why Choose Us</div>
+    <div class="section-title">Built on<br>Reliability</div>
+    <p class="section-sub">[Add a short paragraph about your company story or values here when you're ready]</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div style="text-align:center;margin-bottom:20px">
+    <div class="section-label" style="justify-content:center;display:flex">Process</div>
+    <div class="section-title">How It Works</div>
+    <p class="section-sub" style="margin:0 auto">Getting your freight moving is simple. Four easy steps from call to delivery.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="step-circle">📞<div class="step-num-badge">1</div></div>
+      <h4>Call or Email</h4>
+      <p>Contact our dispatch line or send us your load details. We respond within 30 minutes.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-circle">📋<div class="step-num-badge">2</div></div>
+      <h4>Rate Confirmed</h4>
+      <p>We review your load and send a signed rate confirmation back to you fast.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-circle">🚛<div class="step-num-badge">3</div></div>
+      <h4>Driver Dispatched</h4>
+      <p>Your driver is assigned and en route to pickup. You receive driver and truck info immediately.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-circle">✅<div class="step-num-badge">4</div></div>
+      <h4>Delivered &amp; POD</h4>
+      <p>Your freight arrives on time. Proof of delivery emailed within 24 hours of delivery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <div class="section-label">Let's Work Together</div>
+    <div class="section-title">Get a<br>Free Quote</div>
+    <p class="section-sub" style="margin-bottom:36px">Have a load that needs to move? Call us directly or fill out the form.</p>
+    <div class="contact-info">
+      <div class="contact-block">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-block-label">Dispatch Line</div>
+          <div class="contact-block-val">[YOUR PHONE NUMBER]</div>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-block-label">Email</div>
+          <div class="contact-block-val">[YOUR EMAIL]</div>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-block-label">Dispatch Hours</div>
+          <div class="contact-block-val">24/7 — Always Available</div>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-block-label">Based In</div>
+          <div class="contact-block-val">[YOUR CITY, STATE]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <h3>Send Us Your Load</h3>
+    <div class="form-row">
+      <div class="form-field"><label>Your Name</label><input type="text" placeholder="Full name"></div>
+      <div class="form-field"><label>Company</label><input type="text" placeholder="Broker / Shipper name"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label>Phone Number</label><input type="tel" placeholder="(555) 000-0000"></div>
+      <div class="form-field"><label>Email</label><input type="email" placeholder="you@company.com"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label>Pickup Location</label><input type="text" placeholder="City, State"></div>
+      <div class="form-field"><label>Delivery Location</label><input type="text" placeholder="City, State"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label>Equipment Needed</label>
+        <select>
+          <option>Dry Van 53'</option>
+          <option>Reefer 53'</option>
+          <option>Flatbed</option>
+          <option>Step Deck</option>
+          <option>Not Sure</option>
+        </select>
+      </div>
+      <div class="form-field"><label>Weight (lbs)</label><input type="text" placeholder="e.g. 42,000 lbs"></div>
+    </div>
+    <div class="form-field">
+      <label>Load Details / Notes</label>
+      <textarea placeholder="Commodity, pickup date/time, special requirements..."></textarea>
+    </div>
+    <button class="form-submit" onclick="submitForm()">🚛 Submit Load Request</button>
+    <div class="success-msg" id="success-msg">✅ Request received! We'll contact you within 30 minutes.</div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Ready to Move Your Freight?</h2>
+  <p>Call our dispatch line — available 24 hours a day, 7 days a week.</p>
+  <a href="#contact" class="btn btn-dark">📞 Contact Dispatch Now</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo-icon">🚛</div>
+        <div class="logo-text">[COMPANY <span>NAME]</span></div>
+      </div>
+      <p>Licensed carrier delivering freight across the United States. Fully insured and committed to on-time delivery.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Dry Van</a></li>
+        <li><a href="#services">Refrigerated</a></li>
+        <li><a href="#services">Flatbed</a></li>
+        <li><a href="#services">Expedited</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#why">About Us</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">[YOUR PHONE]</a></li>
+        <li><a href="#">[YOUR EMAIL]</a></li>
+        <li><a href="#">[YOUR CITY, STATE]</a></li>
+        <li><a href="#">Available 24/7</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 [COMPANY NAME]. All rights reserved.</span>
+    <span>DOT Compliant · FMCSA Licensed · Fully Insured</span>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  const isOpen = links.style.display === 'flex';
+  links.style.display = isOpen ? 'none' : 'flex';
+  links.style.flexDirection = 'column';
+  links.style.position = 'fixed';
+  links.style.top = '70px';
+  links.style.left = '0'; links.style.right = '0';
+  links.style.background = 'rgba(8,10,14,0.98)';
+  links.style.padding = '24px 32px';
+  links.style.gap = '24px';
+  links.style.borderBottom = '1px solid #222a38';
+  links.style.zIndex = '999';
+}
+
+function submitForm() {
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = 'Sending...';
+  btn.style.opacity = '0.7';
+  setTimeout(() => {
+    btn.textContent = '🚛 Submit Load Request';
+    btn.style.opacity = '1';
+    document.getElementById('success-msg').style.display = 'block';
+    setTimeout(() => document.getElementById('success-msg').style.display = 'none', 5000);
+  }, 1200);
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .why-card, .how-step, .contact-block').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>

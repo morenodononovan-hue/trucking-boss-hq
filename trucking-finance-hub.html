@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trucking Finance Hub</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500;600&family=Courier+Prime:wght@400;700&display=swap');
+
+:root {
+  --bg: #080808;
+  --s1: #0f0f0f;
+  --s2: #161616;
+  --s3: #1e1e1e;
+  --border: #252525;
+  --border2: #333;
+  --gold: #f5a623;
+  --gold2: #c47a00;
+  --goldf: rgba(245,166,35,0.08);
+  --green: #00e676;
+  --greenf: rgba(0,230,118,0.07);
+  --red: #ff1744;
+  --redf: rgba(255,23,68,0.07);
+  --blue: #2979ff;
+  --bluef: rgba(41,121,255,0.07);
+  --orange: #ff6d00;
+  --text: #cccccc;
+  --head: #ffffff;
+  --muted: #666666;
+  --mono: 'Courier Prime', monospace;
+  --sans: 'Archivo', sans-serif;
+  --black: 'Archivo Black', sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;font-size:16px}
+
+/* ── SIDEBAR ── */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:230px;background:var(--s1);border-right:1px solid var(--border);position:fixed;top:0;bottom:0;left:0;display:flex;flex-direction:column;z-index:50}
+.sb-logo{padding:24px 20px 20px;border-bottom:1px solid var(--border)}
+.sb-logo-text{font-family:var(--black);font-size:22px;color:var(--head);letter-spacing:1px;line-height:1}
+.sb-logo-text span{color:var(--gold)}
+.sb-logo-sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:2px;margin-top:6px}
+.sb-nav{padding:14px 10px;flex:1}
+.sb-item{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:6px;cursor:pointer;font-size:15px;font-weight:600;color:var(--muted);transition:all .15s;border:none;background:none;width:100%;text-align:left;letter-spacing:.5px}
+.sb-item:hover{background:var(--s2);color:var(--text)}
+.sb-item.active{background:var(--goldf);color:var(--gold);border:1px solid rgba(245,166,35,.12)}
+.sb-item .ic{font-size:20px;width:24px;text-align:center}
+.sb-bottom{padding:16px;border-top:1px solid var(--border)}
+.sb-total{background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:12px 14px;margin-bottom:10px}
+.sb-total-label{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.sb-total-val{font-family:var(--black);font-size:26px;color:var(--gold);margin-top:4px}
+
+/* ── MAIN ── */
+.main{margin-left:230px;flex:1;display:flex;flex-direction:column}
+.topbar{background:rgba(15,15,15,.97);border-bottom:1px solid var(--border);padding:0 32px;height:62px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;backdrop-filter:blur(12px)}
+.topbar-title{font-family:var(--black);font-size:20px;color:var(--head);letter-spacing:2px;text-transform:uppercase}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.clock{font-family:var(--mono);font-size:14px;color:var(--muted);background:var(--s2);border:1px solid var(--border);padding:7px 14px;border-radius:4px}
+
+/* ── PAGES ── */
+.page{display:none;padding:28px 32px}
+.page.active{display:block}
+
+/* ── KPI ROW ── */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.kpi{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:20px 22px;position:relative;overflow:hidden}
+.kpi-bar{position:absolute;top:0;left:0;right:0;height:3px}
+.kpi-label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.kpi-val{font-family:var(--black);font-size:36px;line-height:1;color:var(--head)}
+.kpi-sub{font-size:13px;color:var(--muted);margin-top:5px}
+
+/* ── CARDS ── */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.card-header{background:var(--s2);padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card-title{font-family:var(--black);font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.card-body{padding:22px}
+
+/* ── FORM ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.s3{grid-column:1/-1}
+.field.s2{grid-column:span 2}
+label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+input,select,textarea{background:#0c0c0c;border:1px solid var(--border);border-radius:6px;padding:12px 14px;color:var(--head);font-family:var(--sans);font-size:15px;outline:none;transition:border-color .2s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:rgba(245,166,35,.4);box-shadow:0 0 0 3px rgba(245,166,35,.04)}
+textarea{resize:vertical;min-height:70px}
+select option{background:#111}
+input[readonly]{color:var(--gold);cursor:default}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:7px;font-family:var(--black);font-size:14px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:none;transition:all .15s;white-space:nowrap}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000}
+.btn-gold:hover{opacity:.88;transform:translateY(-1px)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-danger{background:var(--redf);border:1px solid rgba(255,23,68,.2);color:var(--red)}
+.btn-danger:hover{background:rgba(255,23,68,.14)}
+.btn-green{background:var(--greenf);border:1px solid rgba(0,230,118,.2);color:var(--green)}
+.btn-sm{padding:7px 14px;font-size:12px}
+
+/* ── RESULTS BOX ── */
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.result-item{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:16px 18px}
+.result-label{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.result-val{font-family:var(--black);font-size:26px;color:var(--head);line-height:1}
+.result-val.gold{color:var(--gold)}
+.result-val.green{color:var(--green)}
+.result-val.red{color:var(--red)}
+.result-val.orange{color:var(--orange)}
+.result-sub{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ── PROFIT BAR ── */
+.profit-bar-wrap{margin-top:20px;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:18px 22px}
+.profit-bar-label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.profit-bar-track{height:14px;background:var(--s3);border-radius:7px;overflow:hidden;margin-bottom:10px}
+.profit-bar-fill{height:100%;border-radius:7px;transition:width .8s cubic-bezier(.4,0,.2,1);background:linear-gradient(90deg,var(--green),var(--gold))}
+.profit-bar-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* ── EXPENSE BREAKDOWN ── */
+.expense-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.expense-row{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:var(--s2);border:1px solid var(--border);border-radius:7px;font-size:15px}
+.expense-name{color:var(--text);display:flex;align-items:center;gap:10px}
+.expense-amount{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--red)}
+.expense-amount.green{color:var(--green)}
+.expense-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* ── INVOICE ── */
+.invoice-preview{background:#fff;color:#111;border-radius:8px;padding:36px;margin-top:20px;display:none;font-family:var(--sans)}
+.inv-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px;border-bottom:3px solid #f5a623;padding-bottom:20px}
+.inv-company{font-family:var(--black);font-size:22px;color:#111;letter-spacing:1px}
+.inv-company span{color:#f5a623}
+.inv-tagline{font-size:11px;color:#888;margin-top:4px;letter-spacing:1px}
+.inv-meta{text-align:right}
+.inv-meta .inv-num{font-family:'Courier Prime',monospace;font-size:18px;font-weight:700;color:#f5a623}
+.inv-meta-label{font-size:10px;color:#888;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+.inv-meta-val{font-size:13px;color:#333;margin-bottom:8px}
+.inv-parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px}
+.inv-party-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin-bottom:6px;font-family:'Courier Prime',monospace}
+.inv-party-name{font-weight:700;font-size:15px;color:#111;margin-bottom:2px}
+.inv-party-detail{font-size:12px;color:#666;line-height:1.6}
+.inv-table{width:100%;border-collapse:collapse;margin-bottom:24px}
+.inv-table th{background:#f5a623;color:#000;padding:10px 14px;text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-family:'Courier Prime',monospace}
+.inv-table td{padding:12px 14px;border-bottom:1px solid #eee;font-size:13px;color:#333}
+.inv-table tr:last-child td{border-bottom:none}
+.inv-totals{margin-left:auto;max-width:260px}
+.inv-total-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:13px;color:#555}
+.inv-total-row.grand{border-bottom:none;padding-top:12px;margin-top:4px;border-top:2px solid #f5a623;font-weight:700;font-size:16px;color:#111}
+.inv-total-row.grand .inv-total-val{color:#f5a623;font-family:'Courier Prime',monospace}
+.inv-footer{text-align:center;margin-top:28px;padding-top:20px;border-top:1px solid #eee;font-size:11px;color:#aaa;letter-spacing:1px}
+.inv-terms{background:#fafafa;border-radius:6px;padding:12px 16px;margin-top:16px;font-size:11px;color:#888;line-height:1.6}
+
+/* ── MAINTENANCE ── */
+.maint-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.maint-card{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:22px;transition:border-color .2s}
+.maint-card:hover{border-color:var(--border2)}
+.maint-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.maint-truck{font-family:var(--black);font-size:19px;color:var(--head);letter-spacing:.5px}
+.maint-type{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:3px}
+.maint-status{padding:6px 14px;border-radius:20px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.status-ok{background:var(--greenf);color:var(--green);border:1px solid rgba(0,230,118,.2)}
+.status-due{background:rgba(245,166,35,.1);color:var(--gold);border:1px solid rgba(245,166,35,.2)}
+.status-overdue{background:var(--redf);color:var(--red);border:1px solid rgba(255,23,68,.2)}
+.maint-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:14px;border-top:1px solid var(--border)}
+.md-label{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.md-val{font-size:15px;color:var(--text);margin-top:2px}
+.maint-progress{margin-top:14px}
+.mp-track{height:8px;background:var(--s3);border-radius:4px;overflow:hidden;margin-top:8px}
+.mp-fill{height:100%;border-radius:4px;transition:width .6s ease}
+
+/* ── DRIVER PAY ── */
+.pay-result{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:22px;margin-top:20px;display:none}
+.pay-driver-name{font-family:var(--black);font-size:26px;color:var(--head);margin-bottom:5px}
+.pay-stub-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px}
+.ps-item{background:var(--s1);border:1px solid var(--border);border-radius:7px;padding:14px 16px}
+.ps-label{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.ps-val{font-family:var(--black);font-size:22px;color:var(--head)}
+.ps-val.gold{color:var(--gold)}
+.ps-val.green{color:var(--green)}
+.pay-stub-footer{margin-top:18px;padding:16px;background:#0a0a0a;border:1px solid var(--border);border-radius:7px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.pay-stub-total-label{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.pay-stub-total-val{font-family:var(--black);font-size:40px;color:var(--green)}
+
+/* ── TABLE ── */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{background:var(--s2);padding:13px 16px;text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
+.data-table td{padding:14px 16px;border-bottom:1px solid rgba(37,37,37,.5);font-size:15px;vertical-align:middle}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(245,166,35,.02)}
+
+/* ── MODAL ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+.overlay.open{display:flex}
+.modal{background:var(--s1);border:1px solid var(--border2);border-radius:12px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;animation:popIn .2s ease}
+@keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.modal-hdr{background:var(--s2);padding:20px 24px;border-bottom:1px solid var(--border);border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0}
+.modal-title{font-family:var(--black);font-size:17px;letter-spacing:2px;text-transform:uppercase;color:var(--head)}
+.close-btn{background:var(--s1);border:1px solid var(--border);color:var(--muted);width:32px;height:32px;border-radius:6px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.close-btn:hover{color:var(--red);border-color:rgba(255,23,68,.3)}
+.modal-body{padding:24px}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:44px 20px;color:var(--muted)}
+.empty-icon{font-size:48px;margin-bottom:14px;opacity:.3}
+.empty-text{font-size:17px;font-weight:600;color:var(--text);margin-bottom:6px}
+.empty-sub{font-size:15px}
+
+/* ── PRINT ── */
+@media print{
+  .sidebar,.topbar,.no-print{display:none!important}
+  .main{margin-left:0}
+  .invoice-preview{display:block!important;box-shadow:none}
+  body{background:#fff}
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  .sidebar{width:52px}
+  .sb-logo,.sb-item span:not(.ic),.sb-logo-sub,.sb-bottom{display:none}
+  .sb-item{justify-content:center;padding:12px}
+  .main{margin-left:52px}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .page{padding:16px}
+  .form-grid{grid-template-columns:1fr}
+  .field.s3,.field.s2{grid-column:1}
+  .result-grid{grid-template-columns:1fr 1fr}
+  .pay-stub-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .result-grid{grid-template-columns:1fr}
+  .inv-parties{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-text">TRUCK <span>HUB</span></div>
+    <div class="sb-logo-sub">Finance Center</div>
+  </div>
+  <div class="sb-nav">
+    <button class="sb-item active" onclick="nav('trip')"><span class="ic">⚡</span><span>Trip Calculator</span></button>
+    <button class="sb-item" onclick="nav('invoice')"><span class="ic">🧾</span><span>Invoices</span></button>
+    <button class="sb-item" onclick="nav('maintenance')"><span class="ic">🔧</span><span>Maintenance</span></button>
+    <button class="sb-item" onclick="nav('driverpay')"><span class="ic">💵</span><span>Driver Pay</span></button>
+    <button class="sb-item" onclick="nav('summary')"><span class="ic">📊</span><span>Summary</span></button>
+  </div>
+  <div class="sb-bottom">
+    <div class="sb-total">
+      <div class="sb-total-label">Total Revenue</div>
+      <div class="sb-total-val" id="sb-rev">$0</div>
+    </div>
+    <div class="sb-total">
+      <div class="sb-total-label">Net Profit</div>
+      <div class="sb-total-val" id="sb-net" style="color:var(--green)">$0</div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+<div class="topbar">
+  <div class="topbar-title" id="topbar-title">TRIP CALCULATOR</div>
+  <div class="topbar-right">
+    <div class="clock" id="clock"></div>
+  </div>
+</div>
+
+<!-- ══ TRIP CALCULATOR ══ -->
+<div class="page active" id="page-trip">
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-bar" style="background:var(--gold)"></div><div class="kpi-label">Gross Pay</div><div class="kpi-val" id="t-gross" style="color:var(--gold)">$0</div><div class="kpi-sub">load rate</div></div>
+    <div class="kpi"><div class="kpi-bar" style="background:var(--red)"></div><div class="kpi-label">Total Expenses</div><div class="kpi-val" id="t-exp" style="color:var(--red)">$0</div><div class="kpi-sub">all costs</div></div>
+    <div class="kpi"><div class="kpi-bar" style="background:var(--green)"></div><div class="kpi-label">Net Profit</div><div class="kpi-val" id="t-net" style="color:var(--green)">$0</div><div class="kpi-sub">take home</div></div>
+    <div class="kpi"><div class="kpi-bar" style="background:var(--blue)"></div><div class="kpi-label">Profit Margin</div><div class="kpi-val" id="t-margin" style="color:var(--blue)">0%</div><div class="kpi-sub">of gross pay</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">⚡ Trip Details</div></div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="field"><label>Load Pay ($)</label><input type="number" id="tc-pay" placeholder="2800" oninput="calcTrip()"></div>
+          <div class="field"><label>Total Miles</label><input type="number" id="tc-miles" placeholder="1200" oninput="calcTrip()"></div>
+          <div class="field"><label>Fuel Price ($/gal)</label><input type="number" id="tc-fprice" placeholder="3.79" step="0.01" oninput="calcTrip()"></div>
+          <div class="field"><label>MPG (truck avg)</label><input type="number" id="tc-mpg" placeholder="6.5" step="0.1" oninput="calcTrip()"></div>
+          <div class="field"><label>Driver Pay Type</label>
+            <select id="tc-paytype" onchange="calcTrip()">
+              <option value="permile">Per Mile</option>
+              <option value="percent">% of Load</option>
+              <option value="flat">Flat Amount</option>
+            </select>
+          </div>
+          <div class="field"><label>Driver Rate</label><input type="number" id="tc-payrate" placeholder="0.55" step="0.01" oninput="calcTrip()"></div>
+          <div class="field"><label>Tolls ($)</label><input type="number" id="tc-tolls" placeholder="0" oninput="calcTrip()"></div>
+          <div class="field"><label>Scale / Permits ($)</label><input type="number" id="tc-permits" placeholder="0" oninput="calcTrip()"></div>
+          <div class="field"><label>Lumper Fees ($)</label><input type="number" id="tc-lumper" placeholder="0" oninput="calcTrip()"></div>
+          <div class="field"><label>Detention Pay ($)</label><input type="number" id="tc-detention" placeholder="0" oninput="calcTrip()"></div>
+          <div class="field"><label>Factoring Fee (%)</label><input type="number" id="tc-factor" placeholder="3" step="0.1" oninput="calcTrip()"></div>
+          <div class="field"><label>Other Expenses ($)</label><input type="number" id="tc-other" placeholder="0" oninput="calcTrip()"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUTPUT -->
+    <div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">📊 Breakdown</div></div>
+        <div class="card-body">
+          <div class="expense-list" id="expense-list">
+            <div style="text-align:center;padding:20px;color:var(--muted);font-size:13px">Fill in trip details to see breakdown</div>
+          </div>
+          <div class="profit-bar-wrap" id="profit-bar-wrap" style="display:none">
+            <div class="profit-bar-label">PROFIT MARGIN</div>
+            <div class="profit-bar-track"><div class="profit-bar-fill" id="profit-bar" style="width:0%"></div></div>
+            <div class="profit-bar-labels"><span>$0 expenses</span><span id="pb-label">0% profit</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">🧾 Per Mile Analysis</div></div>
+        <div class="card-body">
+          <div class="result-grid" style="margin-top:0">
+            <div class="result-item"><div class="result-label">Revenue/Mile</div><div class="result-val gold" id="rpm-rev">$0.00</div></div>
+            <div class="result-item"><div class="result-label">Cost/Mile</div><div class="result-val red" id="rpm-cost">$0.00</div></div>
+            <div class="result-item"><div class="result-label">Profit/Mile</div><div class="result-val green" id="rpm-profit">$0.00</div></div>
+            <div class="result-item"><div class="result-label">Gallons Used</div><div class="result-val" id="tc-gallons">0 gal</div></div>
+            <div class="result-item"><div class="result-label">Fuel Total</div><div class="result-val red" id="tc-fuel-total">$0</div></div>
+            <div class="result-item"><div class="result-label">Driver Pay</div><div class="result-val orange" id="tc-driver-total">$0</div></div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-gold" onclick="saveTrip()">💾 Save This Trip</button>
+            <button class="btn btn-outline btn-sm" onclick="clearTrip()">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVED TRIPS -->
+  <div class="card" style="margin-top:4px">
+    <div class="card-header">
+      <div class="card-title">📁 Saved Trips</div>
+      <button class="btn btn-danger btn-sm" onclick="clearAllTrips()">Clear All</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead><tr><th>Date</th><th>Route</th><th>Miles</th><th>Gross Pay</th><th>Expenses</th><th>Net Profit</th><th>Margin</th><th></th></tr></thead>
+        <tbody id="trips-tbody"><tr><td colspan="8"><div class="empty"><div class="empty-icon">⚡</div><div class="empty-text">No trips saved yet</div><div class="empty-sub">Calculate a trip and hit Save</div></div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ INVOICE ══ -->
+<div class="page" id="page-invoice">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">🧾 Invoice Details</div></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field s3"><label>Your Company Name</label><input type="text" id="inv-company" placeholder="Your Trucking Company Name"></div>
+            <div class="field"><label>Your Phone</label><input type="text" id="inv-phone" placeholder="(555) 000-0000"></div>
+            <div class="field"><label>Your Email</label><input type="text" id="inv-email" placeholder="you@email.com"></div>
+            <div class="field"><label>Your MC Number</label><input type="text" id="inv-mc" placeholder="MC-000000"></div>
+            <div class="field"><label>Your DOT Number</label><input type="text" id="inv-dot" placeholder="DOT-000000"></div>
+            <div class="field s3" style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px"><label>Bill To (Broker / Company)</label><input type="text" id="inv-broker" placeholder="Broker company name"></div>
+            <div class="field"><label>Broker Contact</label><input type="text" id="inv-bcontact" placeholder="Contact name"></div>
+            <div class="field"><label>Broker Email</label><input type="text" id="inv-bemail" placeholder="broker@company.com"></div>
+            <div class="field s3" style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px"><label>Load / Reference #</label><input type="text" id="inv-loadnum" placeholder="COY-88472"></div>
+            <div class="field"><label>Pickup Location</label><input type="text" id="inv-from" placeholder="Dallas, TX"></div>
+            <div class="field"><label>Delivery Location</label><input type="text" id="inv-to" placeholder="Houston, TX"></div>
+            <div class="field"><label>Pickup Date</label><input type="date" id="inv-pickdate"></div>
+            <div class="field"><label>Delivery Date</label><input type="date" id="inv-deldate"></div>
+            <div class="field"><label>Base Rate ($)</label><input type="number" id="inv-rate" placeholder="2800" oninput="calcInvoice()"></div>
+            <div class="field"><label>Detention Pay ($)</label><input type="number" id="inv-detention" placeholder="0" oninput="calcInvoice()"></div>
+            <div class="field"><label>Fuel Surcharge ($)</label><input type="number" id="inv-fsc" placeholder="0" oninput="calcInvoice()"></div>
+            <div class="field"><label>Other Charges ($)</label><input type="number" id="inv-other" placeholder="0" oninput="calcInvoice()"></div>
+            <div class="field"><label>Payment Terms</label>
+              <select id="inv-terms">
+                <option value="Net 30">Net 30 Days</option>
+                <option value="Net 15">Net 15 Days</option>
+                <option value="Net 7">Net 7 Days</option>
+                <option value="Due on Receipt">Due on Receipt</option>
+                <option value="Quick Pay">Quick Pay (2-3 Days)</option>
+              </select>
+            </div>
+            <div class="field"><label>Invoice #</label><input type="text" id="inv-num" placeholder="INV-001"></div>
+            <div class="field s3"><label>Notes / Instructions</label><textarea id="inv-notes" placeholder="Payment instructions, factoring company info, bank details..."></textarea></div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-gold" onclick="generateInvoice()">🧾 Generate Invoice</button>
+            <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print</button>
+            <button class="btn btn-green btn-sm" onclick="saveInvoice()">💾 Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVOICE PREVIEW -->
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:12px">Preview</div>
+      <div id="invoice-preview-wrap">
+        <div class="empty"><div class="empty-icon">🧾</div><div class="empty-text">Fill in details and click Generate</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVED INVOICES -->
+  <div class="card" style="margin-top:20px">
+    <div class="card-header"><div class="card-title">📁 Saved Invoices</div></div>
+    <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead><tr><th>Inv #</th><th>Date</th><th>Broker</th><th>Load #</th><th>Route</th><th>Amount</th><th>Terms</th><th>Status</th><th></th></tr></thead>
+        <tbody id="invoices-tbody"><tr><td colspan="9"><div class="empty"><div class="empty-icon">🧾</div><div class="empty-text">No invoices saved yet</div></div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAINTENANCE ══ -->
+<div class="page" id="page-maintenance">
+  <div class="card-header no-print" style="background:transparent;border:none;padding:0 0 16px 0">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-gold" onclick="openMaintModal()">+ Add Maintenance Record</button>
+    </div>
+  </div>
+
+  <div class="kpi-row" style="grid-template-columns:repeat(3,1fr)">
+    <div class="kpi"><div class="kpi-bar" style="background:var(--red)"></div><div class="kpi-label">Overdue Items</div><div class="kpi-val" style="color:var(--red)" id="m-overdue">0</div><div class="kpi-sub">needs attention now</div></div>
+    <div class="kpi"><div class="kpi-bar" style="background:var(--gold)"></div><div class="kpi-label">Due Soon</div><div class="kpi-val" style="color:var(--gold)" id="m-due">0</div><div class="kpi-sub">within 1000 miles</div></div>
+    <div class="kpi"><div class="kpi-bar" style="background:var(--green)"></div><div class="kpi-label">All Good</div><div class="kpi-val" style="color:var(--green)" id="m-ok">0</div><div class="kpi-sub">up to date</div></div>
+  </div>
+
+  <div class="maint-grid" id="maint-grid">
+    <div class="empty"><div class="empty-icon">🔧</div><div class="empty-text">No maintenance records yet</div><div class="empty-sub">Add your first truck to start tracking</div></div>
+  </div>
+</div>
+
+<!-- ══ DRIVER PAY ══ -->
+<div class="page" id="page-driverpay">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card">
+      <div class="card-header"><div class="card-title">💵 Calculate Driver Pay</div></div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="field s3"><label>Driver Name</label><input type="text" id="dp-name" placeholder="Driver full name"></div>
+          <div class="field"><label>Pay Period Start</label><input type="date" id="dp-start"></div>
+          <div class="field"><label>Pay Period End</label><input type="date" id="dp-end"></div>
+          <div class="field"><label>Pay Type</label>
+            <select id="dp-type" onchange="togglePayFields()">
+              <option value="permile">Per Mile</option>
+              <option value="percent">% of Load Revenue</option>
+              <option value="flat">Flat Rate Per Load</option>
+            </select>
+          </div>
+          <div class="field"><label>Rate</label><input type="number" id="dp-rate" placeholder="0.55" step="0.01"></div>
+          <div class="field" id="dp-miles-field"><label>Total Miles Driven</label><input type="number" id="dp-miles" placeholder="4500"></div>
+          <div class="field" id="dp-revenue-field" style="display:none"><label>Total Load Revenue ($)</label><input type="number" id="dp-revenue" placeholder="12000"></div>
+          <div class="field" id="dp-loads-field" style="display:none"><label>Number of Loads</label><input type="number" id="dp-loads" placeholder="8"></div>
+          <div class="field"><label>Bonuses ($)</label><input type="number" id="dp-bonus" placeholder="0"></div>
+          <div class="field"><label>Deductions ($)</label><input type="number" id="dp-deductions" placeholder="0"></div>
+          <div class="field s3"><label>Notes</label><textarea id="dp-notes" placeholder="Any notes for this pay period..."></textarea></div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-gold" onclick="calcDriverPay()">💵 Calculate Pay</button>
+          <button class="btn btn-green btn-sm" onclick="savePayStub()">💾 Save Pay Stub</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="pay-result" id="pay-result">
+        <div class="pay-driver-name" id="pr-name">Driver Name</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px" id="pr-period">Pay Period</div>
+        <div class="pay-stub-grid">
+          <div class="ps-item"><div class="ps-label">Base Pay</div><div class="ps-val gold" id="pr-base">$0</div></div>
+          <div class="ps-item"><div class="ps-label">Bonuses</div><div class="ps-val green" id="pr-bonus">$0</div></div>
+          <div class="ps-item"><div class="ps-label">Deductions</div><div class="ps-val red" id="pr-deduct">$0</div></div>
+          <div class="ps-item"><div class="ps-label">Miles / Loads</div><div class="ps-val" id="pr-units">0</div></div>
+          <div class="ps-item"><div class="ps-label">Rate Used</div><div class="ps-val" id="pr-rate">$0</div></div>
+          <div class="ps-item"><div class="ps-label">Pay Type</div><div class="ps-val" id="pr-type" style="font-size:12px">—</div></div>
+        </div>
+        <div class="pay-stub-footer">
+          <div><div class="pay-stub-total-label">Total Pay This Period</div></div>
+          <div class="pay-stub-total-val" id="pr-total">$0.00</div>
+        </div>
+        <div id="pr-notes" style="margin-top:12px;padding:10px 14px;background:var(--s2);border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--muted);display:none"></div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="card-header"><div class="card-title">📁 Pay History</div></div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>Driver</th><th>Period</th><th>Type</th><th>Total Pay</th><th></th></tr></thead>
+            <tbody id="pay-tbody"><tr><td colspan="5"><div class="empty"><div class="empty-icon">💵</div><div class="empty-sub">No pay stubs yet</div></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUMMARY ══ -->
+<div class="page" id="page-summary">
+  <div class="kpi-row" style="grid-template-columns:repeat(4,1fr)">
+    <div class="kpi"><div class="kpi-bar" style="background:var(--gold)"></div><div class="kpi-label">Total Revenue</div><div class="kpi-val gold" id="sum-rev">$0</div><div class="kpi-sub">all trips</div></div>
+    <div class="kpi"><div class="kpi-bar" style="background:var(--red)"></div><div class="kpi-label">Total Expenses</div><div class="kpi-val red" id="sum-exp">$0</div><div class="kpi-sub">all trips</div></div>
+    <div class="kpi"><div class="kpi-bar" style="background:var(--green)"></div><div class="kpi-label">Net Profit</div><div class="kpi-val green" id="sum-net">$0</div><div class="kpi-sub">all trips</div></div>
+    <div class="kpi"><div class="kpi-bar" style="background:var(--blue)"></div><div class="kpi-label">Avg Margin</div><div class="kpi-val" id="sum-margin" style="color:var(--blue)">0%</div><div class="kpi-sub">per trip avg</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card">
+      <div class="card-header"><div class="card-title">💰 Revenue vs Expenses</div></div>
+      <div class="card-body" id="sum-breakdown">
+        <div class="empty"><div class="empty-icon">📊</div><div class="empty-sub">Save trips to see summary</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">🚛 Trip Performance</div></div>
+      <div class="card-body" id="sum-trips">
+        <div class="empty"><div class="empty-icon">🚛</div><div class="empty-sub">Save trips to see performance</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- MAINTENANCE MODAL -->
+<div class="overlay" id="maint-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">Add Maintenance Record</div>
+      <button class="close-btn" onclick="closeModal('maint-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label>Truck / Unit #</label><input type="text" id="m-truck" placeholder="e.g. Unit 01"></div>
+        <div class="field"><label>Maintenance Type</label>
+          <select id="m-type">
+            <option>Oil Change</option>
+            <option>Tire Rotation</option>
+            <option>Tire Replacement</option>
+            <option>Brake Service</option>
+            <option>DOT Inspection</option>
+            <option>Engine Service</option>
+            <option>Transmission Service</option>
+            <option>Air Filter</option>
+            <option>Fuel Filter</option>
+            <option>Coolant Flush</option>
+            <option>Registration Renewal</option>
+            <option>Insurance Renewal</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Last Done (Miles)</label><input type="number" id="m-lastmiles" placeholder="e.g. 450000"></div>
+        <div class="field"><label>Current Mileage</label><input type="number" id="m-curmiles" placeholder="e.g. 462000"></div>
+        <div class="field"><label>Due Every (Miles)</label><input type="number" id="m-interval" placeholder="e.g. 15000"></div>
+        <div class="field"><label>Last Service Date</label><input type="date" id="m-date"></div>
+        <div class="field"><label>Cost ($)</label><input type="number" id="m-cost" placeholder="e.g. 350"></div>
+        <div class="field"><label>Shop / Mechanic</label><input type="text" id="m-shop" placeholder="Shop name or mechanic"></div>
+        <div class="field s3"><label>Notes</label><textarea id="m-notes" placeholder="Any details about this service..."></textarea></div>
+        <div class="form-footer" style="display:flex;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+          <button class="btn btn-gold" onclick="saveMaint()">✓ Save Record</button>
+          <button class="btn btn-outline" onclick="closeModal('maint-modal')">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+let trips    = JSON.parse(localStorage.getItem('tfh_trips')    || '[]');
+let invoices = JSON.parse(localStorage.getItem('tfh_invoices') || '[]');
+let maints   = JSON.parse(localStorage.getItem('tfh_maints')   || '[]');
+let payStubs = JSON.parse(localStorage.getItem('tfh_paystubs') || '[]');
+
+function save() {
+  localStorage.setItem('tfh_trips',    JSON.stringify(trips));
+  localStorage.setItem('tfh_invoices', JSON.stringify(invoices));
+  localStorage.setItem('tfh_maints',   JSON.stringify(maints));
+  localStorage.setItem('tfh_paystubs', JSON.stringify(payStubs));
+}
+
+// ── CLOCK ──
+setInterval(() => {
+  const n = new Date();
+  document.getElementById('clock').textContent =
+    n.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) + '  ' +
+    n.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+}, 1000);
+
+// ── NAV ──
+const pages = ['trip','invoice','maintenance','driverpay','summary'];
+const titles = {trip:'TRIP CALCULATOR',invoice:'INVOICES',maintenance:'MAINTENANCE TRACKER',driverpay:'DRIVER PAY',summary:'BUSINESS SUMMARY'};
+
+function nav(name) {
+  pages.forEach(p => {
+    document.getElementById('page-'+p).classList.toggle('active', p===name);
+  });
+  document.querySelectorAll('.sb-item').forEach((el,i) => {
+    el.classList.toggle('active', pages[i]===name);
+  });
+  document.getElementById('topbar-title').textContent = titles[name];
+  if (name==='maintenance') renderMaint();
+  if (name==='summary') renderSummary();
+  if (name==='invoice') renderInvoices();
+  if (name==='driverpay') renderPayHistory();
+  updateSidebar();
+}
+
+// ── MODAL ──
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openMaintModal() {
+  document.getElementById('m-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('maint-modal').classList.add('open');
+}
+document.querySelectorAll('.overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target===o) o.classList.remove('open'); });
+});
+
+// ── SIDEBAR TOTALS ──
+function updateSidebar() {
+  const rev = trips.reduce((s,t) => s + t.gross, 0);
+  const net = trips.reduce((s,t) => s + t.net, 0);
+  document.getElementById('sb-rev').textContent = '$' + rev.toLocaleString();
+  document.getElementById('sb-net').textContent = '$' + net.toLocaleString();
+}
+
+// ══ TRIP CALCULATOR ══
+function calcTrip() {
+  const pay      = parseFloat(document.getElementById('tc-pay').value) || 0;
+  const miles    = parseFloat(document.getElementById('tc-miles').value) || 0;
+  const fprice   = parseFloat(document.getElementById('tc-fprice').value) || 0;
+  const mpg      = parseFloat(document.getElementById('tc-mpg').value) || 6.5;
+  const paytype  = document.getElementById('tc-paytype').value;
+  const payrate  = parseFloat(document.getElementById('tc-payrate').value) || 0;
+  const tolls    = parseFloat(document.getElementById('tc-tolls').value) || 0;
+  const permits  = parseFloat(document.getElementById('tc-permits').value) || 0;
+  const lumper   = parseFloat(document.getElementById('tc-lumper').value) || 0;
+  const detention= parseFloat(document.getElementById('tc-detention').value) || 0;
+  const factor   = parseFloat(document.getElementById('tc-factor').value) || 0;
+  const other    = parseFloat(document.getElementById('tc-other').value) || 0;
+
+  if (!pay && !miles) return;
+
+  const gallons     = miles / mpg;
+  const fuelCost    = gallons * fprice;
+  const driverPay   = paytype==='permile' ? miles*payrate : paytype==='percent' ? pay*(payrate/100) : payrate;
+  const factoringFee= pay * (factor/100);
+  const totalExp    = fuelCost + driverPay + tolls + permits + lumper + factoringFee + other;
+  const gross       = pay + detention;
+  const net         = gross - totalExp;
+  const margin      = gross > 0 ? (net/gross)*100 : 0;
+
+  // KPIs
+  document.getElementById('t-gross').textContent  = '$' + gross.toFixed(0);
+  document.getElementById('t-exp').textContent    = '$' + totalExp.toFixed(0);
+  document.getElementById('t-net').textContent    = '$' + net.toFixed(0);
+  document.getElementById('t-margin').textContent = margin.toFixed(1) + '%';
+
+  // Per mile
+  document.getElementById('rpm-rev').textContent    = miles ? '$'+(gross/miles).toFixed(2) : '$0.00';
+  document.getElementById('rpm-cost').textContent   = miles ? '$'+(totalExp/miles).toFixed(2) : '$0.00';
+  document.getElementById('rpm-profit').textContent = miles ? '$'+(net/miles).toFixed(2) : '$0.00';
+  document.getElementById('tc-gallons').textContent = gallons.toFixed(1) + ' gal';
+  document.getElementById('tc-fuel-total').textContent = '$' + fuelCost.toFixed(2);
+  document.getElementById('tc-driver-total').textContent = '$' + driverPay.toFixed(2);
+
+  // Expense breakdown
+  const items = [
+    {name:'Fuel Cost', amount:fuelCost, color:'#ff1744'},
+    {name:'Driver Pay', amount:driverPay, color:'#ff6d00'},
+    {name:'Tolls', amount:tolls, color:'#f5a623'},
+    {name:'Permits / Scales', amount:permits, color:'#ffd600'},
+    {name:'Lumper Fees', amount:lumper, color:'#40c4ff'},
+    {name:'Factoring Fee', amount:factoringFee, color:'#e040fb'},
+    {name:'Other', amount:other, color:'#78909c'},
+    {name:'NET PROFIT', amount:net, color: net>=0 ? '#00e676' : '#ff1744'},
+  ].filter(i => i.amount !== 0);
+
+  document.getElementById('expense-list').innerHTML = items.map(i => `
+    <div class="expense-row">
+      <span class="expense-name"><span class="expense-dot" style="background:${i.color}"></span>${i.name}</span>
+      <span class="expense-amount ${i.name==='NET PROFIT'?(net>=0?'green':''):''}">
+        ${i.name==='NET PROFIT'?(net>=0?'+':''): '-'}$${Math.abs(i.amount).toFixed(2)}
+      </span>
+    </div>
+  `).join('');
+
+  // Profit bar
+  const pct = Math.max(0, Math.min(100, margin));
+  document.getElementById('profit-bar-wrap').style.display = 'block';
+  document.getElementById('profit-bar').style.width = pct + '%';
+  document.getElementById('profit-bar').style.background = margin < 20 ? '#ff1744' : margin < 40 ? '#f5a623' : '#00e676';
+  document.getElementById('pb-label').textContent = margin.toFixed(1) + '% profit';
+}
+
+function saveTrip() {
+  const pay    = parseFloat(document.getElementById('tc-pay').value) || 0;
+  const miles  = parseFloat(document.getElementById('tc-miles').value) || 0;
+  if (!pay) { alert('Enter load pay amount first.'); return; }
+
+  const fprice  = parseFloat(document.getElementById('tc-fprice').value) || 0;
+  const mpg     = parseFloat(document.getElementById('tc-mpg').value) || 6.5;
+  const paytype = document.getElementById('tc-paytype').value;
+  const payrate = parseFloat(document.getElementById('tc-payrate').value) || 0;
+  const tolls   = parseFloat(document.getElementById('tc-tolls').value) || 0;
+  const permits = parseFloat(document.getElementById('tc-permits').value) || 0;
+  const lumper  = parseFloat(document.getElementById('tc-lumper').value) || 0;
+  const detention=parseFloat(document.getElementById('tc-detention').value)||0;
+  const factor  = parseFloat(document.getElementById('tc-factor').value) || 0;
+  const other   = parseFloat(document.getElementById('tc-other').value) || 0;
+
+  const gallons  = miles / mpg;
+  const fuel     = gallons * fprice;
+  const driver   = paytype==='permile'?miles*payrate:paytype==='percent'?pay*(payrate/100):payrate;
+  const facfee   = pay*(factor/100);
+  const totalExp = fuel+driver+tolls+permits+lumper+facfee+other;
+  const gross    = pay+detention;
+  const net      = gross-totalExp;
+  const margin   = gross>0?(net/gross)*100:0;
+
+  trips.push({
+    id: Date.now(),
+    date: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),
+    gross, net, miles, fuel, driver, totalExp, margin,
+    from: '—', to: '—'
+  });
+  save();
+  renderTrips();
+  updateSidebar();
+  alert('Trip saved! ✓');
+}
+
+function renderTrips() {
+  document.getElementById('trips-tbody').innerHTML = trips.length
+    ? [...trips].reverse().map(t => `
+      <tr>
+        <td style="font-size:12px;color:var(--muted)">${t.date}</td>
+        <td style="font-size:12px">—</td>
+        <td style="font-family:var(--mono);font-size:12px">${t.miles?t.miles.toLocaleString():'—'}</td>
+        <td style="color:var(--gold);font-weight:700">$${t.gross.toLocaleString()}</td>
+        <td style="color:var(--red)">$${t.totalExp.toFixed(0)}</td>
+        <td style="color:${t.net>=0?'var(--green)':'var(--red)'};font-weight:700">$${t.net.toFixed(0)}</td>
+        <td style="font-family:var(--mono);font-size:12px;color:${t.margin>=40?'var(--green)':t.margin>=20?'var(--gold)':'var(--red)'}">${t.margin.toFixed(1)}%</td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteTrip(${t.id})">🗑</button></td>
+      </tr>`).join('')
+    : '<tr><td colspan="8"><div class="empty"><div class="empty-icon">⚡</div><div class="empty-text">No trips saved yet</div></div></td></tr>';
+}
+
+function deleteTrip(id) {
+  if(!confirm('Delete this trip?')) return;
+  trips = trips.filter(t=>t.id!==id);
+  save(); renderTrips(); updateSidebar();
+}
+
+function clearTrip() {
+  ['tc-pay','tc-miles','tc-fprice','tc-mpg','tc-payrate','tc-tolls','tc-permits','tc-lumper','tc-detention','tc-factor','tc-other'].forEach(id=>document.getElementById(id).value='');
+  ['t-gross','t-exp','t-net'].forEach(id=>document.getElementById(id).textContent='$0');
+  document.getElementById('t-margin').textContent='0%';
+  document.getElementById('expense-list').innerHTML='<div style="text-align:center;padding:20px;color:var(--muted);font-size:13px">Fill in trip details to see breakdown</div>';
+  document.getElementById('profit-bar-wrap').style.display='none';
+}
+
+function clearAllTrips() {
+  if(!confirm('Clear ALL saved trips?')) return;
+  trips=[]; save(); renderTrips(); updateSidebar();
+}
+
+// ══ INVOICE ══
+function calcInvoice() {
+  const rate = parseFloat(document.getElementById('inv-rate').value)||0;
+  const det  = parseFloat(document.getElementById('inv-detention').value)||0;
+  const fsc  = parseFloat(document.getElementById('inv-fsc').value)||0;
+  const oth  = parseFloat(document.getElementById('inv-other').value)||0;
+  return rate+det+fsc+oth;
+}
+
+function generateInvoice() {
+  const company = document.getElementById('inv-company').value||'[YOUR COMPANY NAME]';
+  const phone   = document.getElementById('inv-phone').value||'[PHONE]';
+  const email   = document.getElementById('inv-email').value||'[EMAIL]';
+  const mc      = document.getElementById('inv-mc').value||'';
+  const dot     = document.getElementById('inv-dot').value||'';
+  const broker  = document.getElementById('inv-broker').value||'[BROKER NAME]';
+  const bcontact= document.getElementById('inv-bcontact').value||'';
+  const bemail  = document.getElementById('inv-bemail').value||'';
+  const loadnum = document.getElementById('inv-loadnum').value||'—';
+  const from    = document.getElementById('inv-from').value||'—';
+  const to      = document.getElementById('inv-to').value||'—';
+  const pickdate= document.getElementById('inv-pickdate').value ? new Date(document.getElementById('inv-pickdate').value+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '—';
+  const deldate = document.getElementById('inv-deldate').value  ? new Date(document.getElementById('inv-deldate').value+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '—';
+  const rate    = parseFloat(document.getElementById('inv-rate').value)||0;
+  const det     = parseFloat(document.getElementById('inv-detention').value)||0;
+  const fsc     = parseFloat(document.getElementById('inv-fsc').value)||0;
+  const oth     = parseFloat(document.getElementById('inv-other').value)||0;
+  const total   = rate+det+fsc+oth;
+  const terms   = document.getElementById('inv-terms').value;
+  const invnum  = document.getElementById('inv-num').value||'INV-001';
+  const notes   = document.getElementById('inv-notes').value;
+  const today   = new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const dueDate = new Date(); dueDate.setDate(dueDate.getDate()+30);
+
+  const rows = [
+    {desc:`Freight Transportation — Load #${loadnum}`, detail:`${from} → ${to}`, qty:'1', rate:`$${rate.toLocaleString()}`, amount:`$${rate.toLocaleString()}`},
+    det ? {desc:'Detention Pay', detail:'Additional wait time at pickup/delivery', qty:'1', rate:`$${det.toFixed(2)}`, amount:`$${det.toFixed(2)}`} : null,
+    fsc ? {desc:'Fuel Surcharge', detail:'FSC adjustment', qty:'1', rate:`$${fsc.toFixed(2)}`, amount:`$${fsc.toFixed(2)}`} : null,
+    oth ? {desc:'Additional Charges', detail:'Miscellaneous', qty:'1', rate:`$${oth.toFixed(2)}`, amount:`$${oth.toFixed(2)}`} : null,
+  ].filter(Boolean);
+
+  document.getElementById('invoice-preview-wrap').innerHTML = `
+    <div class="invoice-preview" style="display:block">
+      <div class="inv-header">
+        <div>
+          <div class="inv-company">${company.toUpperCase()}</div>
+          <div class="inv-tagline">${mc?'MC: '+mc+' ':''} ${dot?'DOT: '+dot:''}</div>
+          <div style="font-size:12px;color:#666;margin-top:6px">${phone} · ${email}</div>
+        </div>
+        <div class="inv-meta">
+          <div class="inv-meta-label">Invoice Number</div>
+          <div class="inv-num">${invnum}</div>
+          <div style="margin-top:8px">
+            <div class="inv-meta-label">Invoice Date</div>
+            <div class="inv-meta-val">${today}</div>
+          </div>
+          <div>
+            <div class="inv-meta-label">Payment Terms</div>
+            <div class="inv-meta-val">${terms}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="inv-parties">
+        <div>
+          <div class="inv-party-label">Bill From</div>
+          <div class="inv-party-name">${company}</div>
+          <div class="inv-party-detail">${phone}<br>${email}${mc?'<br>'+mc:''}</div>
+        </div>
+        <div>
+          <div class="inv-party-label">Bill To</div>
+          <div class="inv-party-name">${broker}</div>
+          <div class="inv-party-detail">${bcontact?bcontact+'<br>':''}${bemail}</div>
+        </div>
+      </div>
+
+      <div style="background:#fff8ee;border-radius:6px;padding:10px 14px;margin-bottom:20px;font-size:12px;color:#888;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+        <div><div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#bbb;margin-bottom:2px">Load #</div><div style="color:#333;font-weight:600">${loadnum}</div></div>
+        <div><div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#bbb;margin-bottom:2px">Pickup</div><div style="color:#333">${from} · ${pickdate}</div></div>
+        <div><div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#bbb;margin-bottom:2px">Delivery</div><div style="color:#333">${to} · ${deldate}</div></div>
+      </div>
+
+      <table class="inv-table">
+        <thead><tr><th>Description</th><th>Details</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
+        <tbody>${rows.map(r=>`<tr><td>${r.desc}</td><td style="color:#888;font-size:12px">${r.detail}</td><td>${r.qty}</td><td>${r.rate}</td><td style="font-weight:600">${r.amount}</td></tr>`).join('')}</tbody>
+      </table>
+
+      <div class="inv-totals">
+        <div class="inv-total-row"><span>Subtotal</span><span>$${total.toLocaleString()}</span></div>
+        <div class="inv-total-row grand"><span>TOTAL DUE</span><span class="inv-total-val">$${total.toLocaleString()}</span></div>
+      </div>
+
+      ${notes?`<div class="inv-terms"><strong>Notes:</strong><br>${notes}</div>`:''}
+      <div class="inv-footer">THANK YOU FOR YOUR BUSINESS · PAYMENT DUE ${terms.toUpperCase()}</div>
+    </div>`;
+}
+
+function saveInvoice() {
+  const invnum = document.getElementById('inv-num').value||'INV-001';
+  const broker = document.getElementById('inv-broker').value||'—';
+  const loadnum= document.getElementById('inv-loadnum').value||'—';
+  const from   = document.getElementById('inv-from').value||'—';
+  const to     = document.getElementById('inv-to').value||'—';
+  const total  = calcInvoice();
+  const terms  = document.getElementById('inv-terms').value;
+
+  invoices.push({
+    id: Date.now(),
+    num: invnum, broker, loadnum, from, to, total, terms,
+    date: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),
+    status: 'Unpaid'
+  });
+  save(); renderInvoices(); alert('Invoice saved! ✓');
+}
+
+function renderInvoices() {
+  document.getElementById('invoices-tbody').innerHTML = invoices.length
+    ? [...invoices].reverse().map(inv => `
+      <tr>
+        <td style="font-family:var(--mono);font-size:11px;color:var(--gold)">${inv.num}</td>
+        <td style="font-size:12px;color:var(--muted)">${inv.date}</td>
+        <td style="font-weight:600;color:var(--head)">${inv.broker}</td>
+        <td style="font-family:var(--mono);font-size:11px">${inv.loadnum}</td>
+        <td style="font-size:12px;color:var(--muted)">${inv.from} → ${inv.to}</td>
+        <td style="color:var(--green);font-weight:700">$${inv.total.toLocaleString()}</td>
+        <td style="font-size:12px;color:var(--muted)">${inv.terms}</td>
+        <td>
+          <select style="background:var(--s2);border:1px solid var(--border);color:${inv.status==='Paid'?'var(--green)':inv.status==='Unpaid'?'var(--red)':'var(--gold)'};font-size:11px;padding:4px 8px;border-radius:4px;cursor:pointer" onchange="updateInvStatus(${inv.id},this.value)">
+            <option ${inv.status==='Unpaid'?'selected':''}>Unpaid</option>
+            <option ${inv.status==='Paid'?'selected':''}>Paid</option>
+            <option ${inv.status==='Pending'?'selected':''}>Pending</option>
+          </select>
+        </td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteInvoice(${inv.id})">🗑</button></td>
+      </tr>`).join('')
+    : '<tr><td colspan="9"><div class="empty"><div class="empty-icon">🧾</div><div class="empty-sub">No invoices saved yet</div></div></td></tr>';
+}
+
+function updateInvStatus(id, status) {
+  const inv = invoices.find(i=>i.id===id);
+  if(inv) { inv.status=status; save(); }
+}
+
+function deleteInvoice(id) {
+  if(!confirm('Delete this invoice?')) return;
+  invoices=invoices.filter(i=>i.id!==id); save(); renderInvoices();
+}
+
+// ══ MAINTENANCE ══
+function saveMaint() {
+  const truck = document.getElementById('m-truck').value.trim();
+  if(!truck){alert('Truck number required.');return;}
+  const lastMiles = parseFloat(document.getElementById('m-lastmiles').value)||0;
+  const curMiles  = parseFloat(document.getElementById('m-curmiles').value)||0;
+  const interval  = parseFloat(document.getElementById('m-interval').value)||15000;
+  const nextDue   = lastMiles + interval;
+  const remaining = nextDue - curMiles;
+
+  maints.push({
+    id: Date.now(),
+    truck,
+    type: document.getElementById('m-type').value,
+    lastMiles, curMiles, interval, nextDue, remaining,
+    date: document.getElementById('m-date').value,
+    cost: parseFloat(document.getElementById('m-cost').value)||0,
+    shop: document.getElementById('m-shop').value.trim(),
+    notes: document.getElementById('m-notes').value.trim()
+  });
+  save(); closeModal('maint-modal'); renderMaint();
+  ['m-truck','m-lastmiles','m-curmiles','m-interval','m-cost','m-shop','m-notes'].forEach(id=>document.getElementById(id).value='');
+}
+
+function renderMaint() {
+  let overdue=0, due=0, ok=0;
+  const grid = document.getElementById('maint-grid');
+
+  if(!maints.length){
+    grid.innerHTML='<div class="empty"><div class="empty-icon">🔧</div><div class="empty-text">No maintenance records yet</div><div class="empty-sub">Click "+ Add Maintenance Record" to start tracking</div></div>';
+    document.getElementById('m-overdue').textContent=0;
+    document.getElementById('m-due').textContent=0;
+    document.getElementById('m-ok').textContent=0;
+    return;
+  }
+
+  grid.innerHTML = maints.map(m => {
+    let statusClass, statusLabel;
+    if(m.remaining <= 0){ statusClass='status-overdue'; statusLabel='OVERDUE'; overdue++; }
+    else if(m.remaining <= 1000){ statusClass='status-due'; statusLabel='DUE SOON'; due++; }
+    else { statusClass='status-ok'; statusLabel='OK'; ok++; }
+
+    const pct = Math.min(100, Math.max(0, (m.remaining/m.interval)*100));
+    const barColor = m.remaining<=0?'#ff1744':m.remaining<=1000?'#f5a623':'#00e676';
+
+    return `
+      <div class="maint-card">
+        <div class="maint-card-top">
+          <div>
+            <div class="maint-truck">${m.truck}</div>
+            <div class="maint-type">${m.type}</div>
+          </div>
+          <span class="maint-status ${statusClass}">${statusLabel}</span>
+        </div>
+        <div class="maint-details">
+          <div><div class="md-label">Last Done</div><div class="md-val">${m.lastMiles?m.lastMiles.toLocaleString()+' mi':'—'}</div></div>
+          <div><div class="md-label">Current Miles</div><div class="md-val">${m.curMiles?m.curMiles.toLocaleString()+' mi':'—'}</div></div>
+          <div><div class="md-label">Next Due At</div><div class="md-val">${m.nextDue.toLocaleString()} mi</div></div>
+          <div><div class="md-label">Miles Left</div><div class="md-val" style="color:${barColor}">${m.remaining>0?m.remaining.toLocaleString()+' mi':'PAST DUE'}</div></div>
+          <div><div class="md-label">Last Cost</div><div class="md-val">${m.cost?'$'+m.cost.toLocaleString():'—'}</div></div>
+          <div><div class="md-label">Shop</div><div class="md-val">${m.shop||'—'}</div></div>
+        </div>
+        <div class="maint-progress">
+          <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:4px">SERVICE INTERVAL</div>
+          <div class="mp-track"><div class="mp-fill" style="width:${pct}%;background:${barColor}"></div></div>
+        </div>
+        ${m.notes?`<div style="margin-top:10px;font-size:12px;color:var(--muted);padding:8px;background:var(--s2);border-radius:5px;border:1px solid var(--border)">${m.notes}</div>`:''}
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+          <button class="btn btn-danger btn-sm" onclick="deleteMaint(${m.id})">🗑 Delete</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('m-overdue').textContent = overdue;
+  document.getElementById('m-due').textContent = due;
+  document.getElementById('m-ok').textContent = ok;
+}
+
+function deleteMaint(id) {
+  if(!confirm('Delete this maintenance record?')) return;
+  maints=maints.filter(m=>m.id!==id); save(); renderMaint();
+}
+
+// ══ DRIVER PAY ══
+function togglePayFields() {
+  const type = document.getElementById('dp-type').value;
+  document.getElementById('dp-miles-field').style.display   = type==='permile' ? 'flex' : 'none';
+  document.getElementById('dp-revenue-field').style.display = type==='percent' ? 'flex' : 'none';
+  document.getElementById('dp-loads-field').style.display   = type==='flat'    ? 'flex' : 'none';
+}
+
+function calcDriverPay() {
+  const name    = document.getElementById('dp-name').value.trim();
+  if(!name){alert('Enter driver name.');return;}
+  const type    = document.getElementById('dp-type').value;
+  const rate    = parseFloat(document.getElementById('dp-rate').value)||0;
+  const miles   = parseFloat(document.getElementById('dp-miles').value)||0;
+  const revenue = parseFloat(document.getElementById('dp-revenue').value)||0;
+  const loads   = parseFloat(document.getElementById('dp-loads').value)||0;
+  const bonus   = parseFloat(document.getElementById('dp-bonus').value)||0;
+  const deduct  = parseFloat(document.getElementById('dp-deductions').value)||0;
+  const start   = document.getElementById('dp-start').value;
+  const end     = document.getElementById('dp-end').value;
+  const notes   = document.getElementById('dp-notes').value.trim();
+
+  let base=0, units='', rateDisplay='';
+  if(type==='permile'){ base=miles*rate; units=miles.toLocaleString()+' miles'; rateDisplay='$'+rate+'/mile'; }
+  else if(type==='percent'){ base=revenue*(rate/100); units='$'+revenue.toLocaleString()+' revenue'; rateDisplay=rate+'% of load'; }
+  else { base=loads*rate; units=loads+' loads'; rateDisplay='$'+rate+'/load'; }
+
+  const total = base + bonus - deduct;
+  const typeLabels = {permile:'Per Mile',percent:'% of Load',flat:'Flat Per Load'};
+  const period = start&&end ? new Date(start+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}) + ' – ' + new Date(end+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : 'Pay Period';
+
+  document.getElementById('pr-name').textContent    = name;
+  document.getElementById('pr-period').textContent  = period;
+  document.getElementById('pr-base').textContent    = '$' + base.toFixed(2);
+  document.getElementById('pr-bonus').textContent   = '+$' + bonus.toFixed(2);
+  document.getElementById('pr-deduct').textContent  = '-$' + deduct.toFixed(2);
+  document.getElementById('pr-units').textContent   = units;
+  document.getElementById('pr-rate').textContent    = rateDisplay;
+  document.getElementById('pr-type').textContent    = typeLabels[type];
+  document.getElementById('pr-total').textContent   = '$' + total.toFixed(2);
+  document.getElementById('pay-result').style.display = 'block';
+
+  const notesEl = document.getElementById('pr-notes');
+  if(notes){ notesEl.textContent=notes; notesEl.style.display='block'; }
+  else notesEl.style.display='none';
+}
+
+function savePayStub() {
+  const name = document.getElementById('dp-name').value.trim();
+  if(!name){alert('Calculate pay first.');return;}
+  const type  = document.getElementById('dp-type').value;
+  const rate  = parseFloat(document.getElementById('dp-rate').value)||0;
+  const miles = parseFloat(document.getElementById('dp-miles').value)||0;
+  const rev   = parseFloat(document.getElementById('dp-revenue').value)||0;
+  const loads = parseFloat(document.getElementById('dp-loads').value)||0;
+  const bonus = parseFloat(document.getElementById('dp-bonus').value)||0;
+  const deduct= parseFloat(document.getElementById('dp-deductions').value)||0;
+  const start = document.getElementById('dp-start').value;
+  const end   = document.getElementById('dp-end').value;
+
+  let base=0;
+  if(type==='permile') base=miles*rate;
+  else if(type==='percent') base=rev*(rate/100);
+  else base=loads*rate;
+
+  const total=base+bonus-deduct;
+  const typeLabels={permile:'Per Mile',percent:'% of Load',flat:'Flat Per Load'};
+  const period = start&&end ? new Date(start+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})+' – '+new Date(end+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : new Date().toLocaleDateString();
+
+  payStubs.push({id:Date.now(), name, period, type:typeLabels[type], total, date:new Date().toLocaleDateString()});
+  save(); renderPayHistory(); alert('Pay stub saved! ✓');
+}
+
+function renderPayHistory() {
+  document.getElementById('pay-tbody').innerHTML = payStubs.length
+    ? [...payStubs].reverse().map(p=>`
+      <tr>
+        <td style="font-weight:600;color:var(--head)">${p.name}</td>
+        <td style="font-size:12px;color:var(--muted)">${p.period}</td>
+        <td style="font-size:12px;color:var(--muted)">${p.type}</td>
+        <td style="color:var(--green);font-weight:700;font-size:16px">$${p.total.toFixed(2)}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="deletePayStub(${p.id})">🗑</button></td>
+      </tr>`).join('')
+    : '<tr><td colspan="5"><div class="empty"><div class="empty-icon">💵</div><div class="empty-sub">No pay stubs yet</div></div></td></tr>';
+}
+
+function deletePayStub(id) {
+  if(!confirm('Delete this pay stub?')) return;
+  payStubs=payStubs.filter(p=>p.id!==id); save(); renderPayHistory();
+}
+
+// ══ SUMMARY ══
+function renderSummary() {
+  const rev    = trips.reduce((s,t)=>s+t.gross,0);
+  const exp    = trips.reduce((s,t)=>s+t.totalExp,0);
+  const net    = trips.reduce((s,t)=>s+t.net,0);
+  const avgMrg = trips.length ? trips.reduce((s,t)=>s+t.margin,0)/trips.length : 0;
+
+  document.getElementById('sum-rev').textContent    = '$'+rev.toLocaleString();
+  document.getElementById('sum-exp').textContent    = '$'+exp.toLocaleString();
+  document.getElementById('sum-net').textContent    = '$'+net.toLocaleString();
+  document.getElementById('sum-margin').textContent = avgMrg.toFixed(1)+'%';
+
+  document.getElementById('sum-breakdown').innerHTML = trips.length ? `
+    <div class="expense-list">
+      <div class="expense-row"><span class="expense-name"><span class="expense-dot" style="background:var(--gold)"></span>Total Revenue</span><span class="expense-amount green">$${rev.toLocaleString()}</span></div>
+      <div class="expense-row"><span class="expense-name"><span class="expense-dot" style="background:var(--red)"></span>Total Fuel</span><span class="expense-amount">-$${trips.reduce((s,t)=>s+t.fuel,0).toFixed(0)}</span></div>
+      <div class="expense-row"><span class="expense-name"><span class="expense-dot" style="background:var(--orange)"></span>Total Driver Pay</span><span class="expense-amount">-$${trips.reduce((s,t)=>s+t.driver,0).toFixed(0)}</span></div>
+      <div class="expense-row"><span class="expense-name"><span class="expense-dot" style="background:var(--green)"></span>Net Profit</span><span class="expense-amount ${net>=0?'green':''}">$${net.toLocaleString()}</span></div>
+    </div>` : '<div class="empty"><div class="empty-icon">📊</div><div class="empty-sub">Save trips to see breakdown</div></div>';
+
+  document.getElementById('sum-trips').innerHTML = trips.length ? `
+    <div class="expense-list">
+      <div class="expense-row"><span class="expense-name">Total Trips</span><span style="font-weight:700;color:var(--head)">${trips.length}</span></div>
+      <div class="expense-row"><span class="expense-name">Total Miles</span><span style="font-weight:700;color:var(--blue)">${trips.reduce((s,t)=>s+t.miles,0).toLocaleString()} mi</span></div>
+      <div class="expense-row"><span class="expense-name">Avg Pay Per Trip</span><span style="font-weight:700;color:var(--gold)">$${(rev/trips.length).toFixed(0)}</span></div>
+      <div class="expense-row"><span class="expense-name">Avg Profit Per Trip</span><span style="font-weight:700;color:var(--green)">$${(net/trips.length).toFixed(0)}</span></div>
+      <div class="expense-row"><span class="expense-name">Best Trip</span><span style="font-weight:700;color:var(--green)">$${Math.max(...trips.map(t=>t.net)).toFixed(0)}</span></div>
+    </div>` : '<div class="empty"><div class="empty-icon">🚛</div><div class="empty-sub">Save trips to see performance</div></div>';
+}
+
+// ── INIT ──
+renderTrips();
+updateSidebar();
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('dp-start').value = today;
+document.getElementById('dp-end').value   = today;
+</script>
+</body>
+</html>
